@@ -1,0 +1,319 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+h1 {
+  display: inline-block;
+  font-family: var(--title-font);
+  font-weight: 700;
+  font-size: 75px;
+  line-height: 100%;
+  text-transform: uppercase;
+  background: linear-gradient(270deg, #c98bff 0%, #aecdfd 57%, #99fffb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  &.sm {
+    font-size: 80px;
+    line-height: 120%;
+  }
+}
+
+h2 {
+  display: inline-block;
+  font-family: var(--title-font);
+  font-weight: 700;
+  font-size: 80px;
+  line-height: 120%;
+  background: linear-gradient(270deg, #c98bff 0%, #aecdfd 57%, #99fffb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+h3 {
+  &.ex {
+    font-family: var(--title-font);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 121.41%;
+    text-align: center;
+    letter-spacing: 0.04em;
+    color: #99fffb;
+  }
+}
+
+h4 {
+  font-family: var(--kanit-font);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 100%;
+  text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+h5 {
+  font-family: var(--kanit-font);
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 140%;
+  &.big {
+    font-weight: 400;
+    font-size: 42px;
+    line-height: 100%;
+  }
+}
+h6 {
+  font-family: var(--kanit-font);
+  font-size: 26px;
+  line-height: 150%;
+  font-weight: 700;
+}
+p {
+  &.sm {
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 140%;
+  }
+  &.ex {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 140%;
+  }
+}
+.slick {
+  &-track {
+    display: flex !important;
+  }
+  &-slide {
+    height: unset !important;
+    margin: 0 10px 0 0;
+  }
+  &-arrow {
+    width: 40px;
+    height: 40px;
+    top: unset;
+    bottom: 0;
+    position: absolute;
+    z-index: 3;
+    cursor: pointer;
+    transition: 0.3s ease;
+    transform: translate(0);
+    background: linear-gradient(
+      0deg,
+      rgba(51, 25, 73, 0.5) 0%,
+      rgba(13, 62, 60, 0.5) 100%
+    );
+    border-radius: 5px;
+    background-image: url("@/assets/images/steps/button-light.webp") !important;
+    background-position: center !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    opacity: 1;
+    &.slick-disabled {
+      pointer-events: none;
+      background: unset !important;
+      &::before {
+        border-color: #0d4e4b !important;
+      }
+      &::after {
+        opacity: 0.2;
+        background-image: url("@/assets/images/steps/button-light.webp") !important;
+
+        background-position: center !important;
+        background-size: cover !important;
+        background-repeat: no-repeat !important;
+      }
+    }
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      content: "";
+      border-top: 2px solid var(--white);
+      border-right: 2px solid var(--white);
+      transform: translate(-60%, -50%) rotate(45deg);
+      z-index: 3;
+      transition: 0.3s ease;
+      opacity: 1 !important;
+    }
+    &::after {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background: url("@/assets/images/steps/button-light.webp");
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      transition: 0.3s ease;
+      opacity: 0;
+    }
+  }
+  &-next {
+    right: 0;
+  }
+  &-prev {
+    left: unset;
+    right: 50px;
+    &::before {
+      transform: translate(-40%, -50%) rotate(-135deg);
+    }
+  }
+}
+.main {
+  overflow: hidden;
+  padding-top: 100px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+// 1460px
+@include xxxxlg-xxxxxlg {
+  .auto__container {
+    max-width: 1220px;
+  }
+}
+// 1380px
+@include xxxlg-xxxxlg {
+  h1 {
+    font-size: 70px;
+    &.sm {
+      font-size: 70px;
+    }
+  }
+  h2 {
+    font-size: 70px;
+  }
+  h4 {
+    font-size: 40px;
+  }
+  h5 {
+    &.big {
+      font-size: 38px;
+    }
+  }
+  body {
+    font-size: 20px;
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .auto__container {
+    padding: 0 30px;
+  }
+  h1 {
+    font-size: 60px;
+    &.sm {
+      font-size: 60px;
+    }
+  }
+  h2 {
+    font-size: 60px;
+  }
+  h4 {
+    font-size: 35px;
+  }
+  h5 {
+    &.big {
+      font-size: 34px;
+    }
+  }
+}
+// 1024px
+@include lg-xlg {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .main {
+    padding-top: 70px;
+  }
+}
+// 930px
+@include md-lg {
+  h1 {
+    font-size: 50px;
+    &.sm {
+      font-size: 55px;
+    }
+  }
+  h2 {
+    font-size: 50px;
+  }
+  h4 {
+    font-size: 30px;
+  }
+  h5 {
+    &.big {
+      font-size: 30px;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .auto__container {
+    padding: 0 20px;
+  }
+  body {
+    font-size: 24px;
+  }
+  h5 {
+    &.big {
+      font-size: 26px;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  h1 {
+    &.sm {
+      font-size: 50px;
+    }
+  }
+  h5 {
+    &.big {
+      font-size: 22px;
+    }
+  }
+}
+// 430px
+@include xxsm-xsm {
+}
+// 400px
+@include xxxsm-xxsm {
+  h1 {
+    font-size: 40px;
+    &.sm {
+      font-size: 40px;
+    }
+  }
+  h2 {
+    font-size: 35px;
+  }
+  h4 {
+    font-size: 24px;
+  }
+  h5 {
+    font-size: 24px;
+    &.big {
+      font-size: 20px;
+    }
+  }
+  p {
+    &.sm {
+      font-size: 16px;
+    }
+  }
+  body {
+    font-size: 18px;
+  }
+}
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

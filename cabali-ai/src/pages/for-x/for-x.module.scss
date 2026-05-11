@@ -1,0 +1,184 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.about {
+  padding: 50px 0;
+  &__inner {
+    &-content {
+      max-width: 650px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      p {
+        width: 100%;
+        font-weight: 300;
+        line-height: 140%;
+        font-family: var(--kanit-font);
+        color: var(--white2);
+        margin-bottom: 30px;
+        &:last-child {
+          margin: 0;
+        }
+        b {
+          font-weight: 700;
+        }
+        a {
+          text-decoration: underline;
+          color: var(--white2);
+          &:hover {
+            opacity: 1;
+            color: #5ac6c2;
+          }
+        }
+        br {
+          &.mob {
+            display: none;
+          }
+        }
+      }
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      text-transform: capitalize;
+      display: flex;
+      align-items: center;
+      span {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        margin-left: 15px;
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+    h5 {
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      font-weight: 300;
+      line-height: 140%;
+      margin-bottom: 30px;
+      &:last-child {
+        margin: 0;
+      }
+      span {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        margin-right: 10px;
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+    ul {
+      width: 100%;
+      padding-left: 20px;
+      margin-bottom: 30px;
+      &:last-child {
+        margin: 0;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        &:last-child {
+          margin: 0;
+        }
+        span {
+          width: 44px;
+          height: 44px;
+          display: flex;
+          margin-right: 5px;
+          img {
+            width: 100%;
+          }
+        }
+        p {
+          width: calc(100% - 49px);
+          display: flex;
+          align-items: center;
+          svg {
+            width: 30px;
+            height: 30px;
+            margin: 0 5px;
+          }
+        }
+      }
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .about {
+    &__inner {
+      &-content {
+        h1 {
+          span {
+            width: 60px;
+            height: 60px;
+          }
+        }
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .about {
+    &__inner {
+      &-content {
+        h1 {
+          span {
+            width: 50px;
+            height: 50px;
+          }
+        }
+        ul {
+          padding: 0;
+        }
+      }
+    }
+  }
+}
+// 400px
+@include xxxsm-xxsm {
+  .about {
+    &__inner {
+      &-content {
+        h1 {
+          span {
+            width: 40px;
+            height: 40px;
+          }
+        }
+        h5 {
+          font-size: 25px;
+          margin-bottom: 24px;
+          span {
+            width: 36px;
+            height: 36px;
+          }
+        }
+        ul {
+          li {
+            span {
+              width: 36px;
+              height: 36px;
+            }
+            p {
+              width: calc(100% - 41px);
+              svg {
+                width: 24px;
+                height: 24px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

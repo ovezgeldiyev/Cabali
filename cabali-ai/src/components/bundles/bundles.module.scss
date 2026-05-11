@@ -1,0 +1,418 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.layout {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  background: rgba(91, 112, 131, 0.4);
+  padding: 20px;
+  display: flex;
+  font-family: var(--main-font);
+  &__inner {
+    width: 100%;
+    overflow-y: auto;
+    max-width: 1112px;
+    padding: 16px;
+    background: var(--black);
+    border-radius: 16px;
+    margin: auto;
+    &::-webkit-scrollbar {
+      &-track {
+        background: #16181c;
+      }
+      &-thumb {
+        background: #3e4144;
+      }
+    }
+  }
+  &__title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    h4 {
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 29px;
+      font-family: var(--main-font);
+    }
+  }
+  &__close {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 32px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-radius: 50%;
+    &:hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+.bundles {
+  background: #111216;
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  &Head {
+    width: 260px;
+    padding: 10px;
+    background: linear-gradient(180deg, #1f222a 0%, #1a1b22 100%);
+    border-radius: 8px;
+  }
+  &Info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 16px;
+    &__col {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 8px;
+      &:last-child {
+        margin: 0;
+      }
+    }
+    &__item {
+      display: flex;
+      align-items: center;
+      color: #adadad;
+      font-family: var(--kanit-font);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 150%;
+      margin-bottom: 8px;
+      &:last-child {
+        margin: 0;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+      }
+      p {
+        margin: 0 4px;
+      }
+      b {
+        font-weight: 700;
+        color: var(--white);
+      }
+    }
+  }
+  &Side {
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    &__title {
+      display: none;
+    }
+    &__tabs {
+      width: 100%;
+      max-width: 144px;
+      padding: 8px 8px 16px;
+      border: 1px solid #292c35;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      button {
+        font-family: var(--main-font);
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 14px;
+        color: #ffffff;
+        padding: 8px 20px;
+        background: #292c35;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin-bottom: 8px;
+        &:last-child {
+          margin: 0;
+        }
+        &:hover {
+          background: #71767b;
+        }
+        &.active {
+          background: #00aaff;
+        }
+      }
+    }
+    &__buttons {
+      padding: 8px 8px 16px;
+      border: 1px solid #292c35;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 144px;
+      button {
+        font-family: var(--main-font);
+        font-weight: 400;
+        font-size: 13px;
+        line-height: 100%;
+        color: #adadad;
+        padding: 8px 10px 8px 8px;
+        background: transparent;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.3s ease;
+        margin-bottom: 8px;
+        border: 1px solid #2a2d30;
+        &:last-child {
+          margin: 0;
+        }
+        &:hover {
+          background: #2a2d30;
+          color: #e0e0e0;
+        }
+        &.active {
+          background: #00aaff;
+        }
+
+        svg {
+          width: 16px;
+          height: 16px;
+          margin-right: 8px;
+        }
+      }
+    }
+  }
+  &__chart {
+    width: 450px;
+    display: flex;
+    margin-top: 20px;
+    img {
+      width: 100%;
+    }
+  }
+}
+.profile {
+  display: flex;
+  &__avatar {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 8px;
+    img {
+      @include fullImage;
+    }
+  }
+  &__name {
+    h6 {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 22px;
+      margin-bottom: 4px;
+      font-family: var(--main-font);
+      span {
+        width: 24px;
+        height: 24px;
+        margin-left: 4px;
+        display: flex;
+        img {
+          width: 100%;
+        }
+      }
+    }
+    p {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 17px;
+      color: #828282;
+    }
+  }
+}
+.input {
+  display: flex;
+  width: 100%;
+  margin-bottom: 10px;
+  position: relative;
+  input {
+    width: 100%;
+    font-family: var(--main-font);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    padding: 9px 16px 9px 36px;
+    border: 1px solid #292c35;
+    border-radius: 24px;
+    color: var(--white);
+    background: transparent;
+    transition: 0.3s ease;
+    &::placeholder {
+      color: #828282;
+    }
+    &:focus {
+      border-color: #00aaff;
+    }
+  }
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    width: 16px;
+    height: 16px;
+    color: var(--white);
+    transform: translateY(-50%);
+  }
+}
+// 930px
+@include md-lg {
+  .layout {
+    &__title {
+      h4 {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 24px;
+      }
+    }
+  }
+  .bundles {
+    &Head {
+      width: 220px;
+    }
+    &__chart {
+      width: calc(100% - 400px);
+    }
+    &Side {
+      width: 144px;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .layout {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    right: unset;
+    z-index: 110;
+    padding: 0;
+    transition: 0.3s ease;
+    &.active {
+      opacity: 1;
+      visibility: visible;
+      .layout {
+        &__inner {
+          transform: translateY(0);
+        }
+      }
+    }
+    &__inner {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      max-height: 94%;
+      background: #111216;
+      border-radius: 16px 16px 0 0;
+      transition: 0.3s ease;
+    }
+  }
+  .bundles {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+    &Head {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+    &Info {
+      position: relative;
+      width: 100%;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      &__col {
+        width: auto;
+      }
+    }
+    &Side {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(180deg, #1f222a 0%, #1a1b22 100%);
+      border-radius: 8px;
+      &__title {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 8px;
+        width: 100%;
+        h6 {
+          font-family: var(--kanit-font);
+          font-weight: 400;
+          font-size: 16px;
+          line-height: 150%;
+          color: #adadad;
+        }
+      }
+      &__tabs {
+        flex-direction: row;
+        justify-content: center;
+        max-width: unset;
+        padding: 0;
+        border: unset;
+        margin-bottom: 24px;
+        button {
+          margin: 0 8px 0 0;
+        }
+      }
+      &__buttons {
+        max-width: unset;
+        padding: 0;
+        border: unset;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0 -4px;
+        button {
+          margin: 4px !important;
+        }
+      }
+    }
+    &__chart {
+      width: 60%;
+      margin: 0 0 25px 0;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .layout {
+    &__title {
+      h5 {
+        font-weight: 700;
+        font-size: 20px;
+        line-height: 24px;
+      }
+    }
+  }
+}
